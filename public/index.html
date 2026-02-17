@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍅 Pomodoro — Hacker Edition</title>
+  <meta name="description" content="A hacker-themed Pomodoro timer with task tracking and analytics">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍅</text></svg>">
+</head>
+<body>
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-icon">🍅</span>
+      <span class="nav-title">POMODORO<span class="accent-green">::</span>HACKER</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="timer" id="tab-timer">
+        <span class="tab-icon">⏱</span> TIMER
+      </button>
+      <button class="nav-tab" data-tab="dashboard" id="tab-dashboard">
+        <span class="tab-icon">📊</span> DASHBOARD
+      </button>
+      <button class="nav-tab" data-tab="settings" id="tab-settings">
+        <span class="tab-icon">⚙</span> CONFIG
+      </button>
+    </div>
+  </nav>
+
+  <!-- Timer View -->
+  <main id="view-timer" class="view active">
+    <div class="timer-container">
+      <!-- Timer Display -->
+      <div class="timer-display">
+        <svg class="timer-ring" viewBox="0 0 200 200">
+          <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
+          <circle class="timer-ring-progress" cx="100" cy="100" r="90" id="timer-progress" />
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-phase" id="timer-phase">READY</div>
+          <div class="timer-time" id="timer-time">25:00</div>
+          <div class="timer-pomodoro-count" id="timer-pomodoro-count">
+            <span class="pomodoro-dot"></span>
+            <span class="pomodoro-dot"></span>
+            <span class="pomodoro-dot"></span>
+            <span class="pomodoro-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timer Controls -->
+      <div class="timer-controls">
+        <button class="btn btn-secondary" id="btn-reset" title="Reset (R)">
+          ↺ RESET
+        </button>
+        <button class="btn btn-primary btn-large" id="btn-start" title="Start/Pause (Space)">
+          ▶ START
+        </button>
+        <button class="btn btn-secondary" id="btn-skip" title="Skip (S)">
+          SKIP ⏭
+        </button>
+      </div>
+
+      <!-- Task Input -->
+      <div class="task-form glass-card">
+        <h3 class="form-title">> session_config<span class="cursor-blink">_</span></h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="task-category">CATEGORY</label>
+            <select id="task-category">
+              <option value="Recon">🔍 Recon</option>
+              <option value="Exploitation">💥 Exploitation</option>
+              <option value="Post-Exploitation">🏴 Post-Exploitation</option>
+              <option value="Privilege Escalation">⬆️ Privilege Escalation</option>
+              <option value="Reporting">📝 Reporting</option>
+              <option value="Study/Lab">📚 Study/Lab</option>
+              <option value="Tool Dev">🔧 Tool Dev</option>
+              <option value="CTF">🚩 CTF</option>
+              <option value="Blog Writing">✍️ Blog Writing</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-project">PROJECT / TARGET</label>
+            <input type="text" id="task-project" placeholder="e.g. HTB - Machine X" autocomplete="off" list="project-suggestions">
+            <datalist id="project-suggestions"></datalist>
+          </div>
+          <div class="form-group form-group-full">
+            <label for="task-notes">NOTES</label>
+            <textarea id="task-notes" rows="2" placeholder="What are you working on?"></textarea>
+          </div>
+          <div class="form-group">
+            <label>FOCUS RATING</label>
+            <div class="focus-rating" id="focus-rating">
+              <button class="skull-btn active" data-rating="1">💀</button>
+              <button class="skull-btn active" data-rating="2">💀</button>
+              <button class="skull-btn active" data-rating="3">💀</button>
+              <button class="skull-btn" data-rating="4">💀</button>
+              <button class="skull-btn" data-rating="5">💀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard shortcuts hint -->
+    <div class="shortcuts-hint">
+      <span><kbd>Space</kbd> Start/Pause</span>
+      <span><kbd>S</kbd> Skip</span>
+      <span><kbd>R</kbd> Reset</span>
+    </div>
+  </main>
+
+  <!-- Dashboard View -->
+  <main id="view-dashboard" class="view">
+    <div class="dashboard-container">
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-today">0</div>
+          <div class="stat-label">Today's Pomodoros</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total Pomodoros</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Day Streak 🔥</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-hours">0</div>
+          <div class="stat-label">Total Hours</div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-value" id="stat-focus">0</div>
+          <div class="stat-label">Avg Focus 💀</div>
+        </div>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="glass-card chart-card">
+        <h3 class="chart-title">> activity_heatmap <span class="text-muted">(12 weeks)</span></h3>
+        <div class="heatmap-container" id="heatmap-container"></div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <div class="glass-card chart-card">
+          <h3 class="chart-title">> weekly_activity</h3>
+          <canvas id="chart-weekly"></canvas>
+        </div>
+        <div class="glass-card chart-card">
+          <h3 class="chart-title">> category_distribution</h3>
+          <canvas id="chart-category"></canvas>
+        </div>
+      </div>
+
+      <!-- Hourly Heatmap -->
+      <div class="glass-card chart-card">
+        <h3 class="chart-title">> hourly_distribution <span class="text-muted">(when you grind)</span></h3>
+        <div class="hourly-chart" id="hourly-chart"></div>
+      </div>
+
+      <!-- Session History -->
+      <div class="glass-card chart-card">
+        <h3 class="chart-title">> session_history</h3>
+        <div class="history-filters">
+          <select id="filter-category">
+            <option value="">All Categories</option>
+            <option value="Recon">🔍 Recon</option>
+            <option value="Exploitation">💥 Exploitation</option>
+            <option value="Post-Exploitation">🏴 Post-Exploitation</option>
+            <option value="Privilege Escalation">⬆️ Privilege Escalation</option>
+            <option value="Reporting">📝 Reporting</option>
+            <option value="Study/Lab">📚 Study/Lab</option>
+            <option value="Tool Dev">🔧 Tool Dev</option>
+            <option value="CTF">🚩 CTF</option>
+            <option value="Blog Writing">✍️ Blog Writing</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div class="history-table-wrapper">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Duration</th>
+                <th>Category</th>
+                <th>Project</th>
+                <th>Focus</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+            </tbody>
+          </table>
+          <div class="history-empty" id="history-empty" style="display:none">
+            <p>No sessions yet. Start your first Pomodoro! 🍅</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Settings View -->
+  <main id="view-settings" class="view">
+    <div class="settings-container">
+      <div class="glass-card settings-card">
+        <h3 class="form-title">> timer_config<span class="cursor-blink">_</span></h3>
+        <div class="settings-grid">
+          <div class="form-group">
+            <label for="setting-work">WORK DURATION (min)</label>
+            <input type="number" id="setting-work" min="1" max="120" value="25">
+          </div>
+          <div class="form-group">
+            <label for="setting-short-break">SHORT BREAK (min)</label>
+            <input type="number" id="setting-short-break" min="1" max="30" value="5">
+          </div>
+          <div class="form-group">
+            <label for="setting-long-break">LONG BREAK (min)</label>
+            <input type="number" id="setting-long-break" min="1" max="60" value="15">
+          </div>
+          <div class="form-group">
+            <label for="setting-volume">NOTIFICATION VOLUME</label>
+            <input type="range" id="setting-volume" min="0" max="100" value="50">
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="setting-auto-start" checked> Auto-start next session
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="setting-sound" checked> Sound notifications
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-save-settings">SAVE CONFIG</button>
+      </div>
+
+      <!-- Export section -->
+      <div class="glass-card settings-card">
+        <h3 class="form-title">> data_export<span class="cursor-blink">_</span></h3>
+        <p class="text-muted">Export your session data for analysis or backup.</p>
+        <div class="export-buttons">
+          <button class="btn btn-secondary" id="btn-export-json">📄 Export JSON</button>
+          <button class="btn btn-secondary" id="btn-export-csv">📊 Export CSV</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/sound.js"></script>
+  <script src="/js/timer.js"></script>
+  <script src="/js/tasks.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

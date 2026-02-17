@@ -1,0 +1,14 @@
+{
+  "name": "pomodoro-hacker",
+  "version": "1.0.0",
+  "description": "Hacker-themed Pomodoro timer with analytics dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "uuid": "^11.0.0"
+  }
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "596116d6-8298-4edc-a920-267e7734d0d4",
+    "category": "CTF",
+    "project": "HTB - Test Machine",
+    "notes": "Session 1 test",
+    "duration": 25,
+    "focusRating": 2,
+    "completedAt": "2026-02-17T06:38:50.487Z",
+    "type": "work"
+  },
+  {
+    "id": "c306bbc1-8bcd-469c-8691-769745dbf646",
+    "category": "CTF",
+    "project": "HTB - Test Machine",
+    "notes": "Session 2 test",
+    "duration": 25,
+    "focusRating": 3,
+    "completedAt": "2026-02-17T06:38:50.496Z",
+    "type": "work"
+  },
+  {
+    "id": "23f47dcf-405d-462f-a773-f9096ea22c8d",
+    "category": "CTF",
+    "project": "HTB - Test Machine",
+    "notes": "Session 3 test",
+    "duration": 25,
+    "focusRating": 4,
+    "completedAt": "2026-02-17T06:38:50.503Z",
+    "type": "work"
+  },
+  {
+    "id": "f833da61-ac16-47b8-8a9d-4e4264d924ca",
+    "category": "CTF",
+    "project": "HTB - Test Machine",
+    "notes": "Session 4 test",
+    "duration": 25,
+    "focusRating": 5,
+    "completedAt": "2026-02-17T06:38:50.509Z",
+    "type": "work"
+  },
+  {
+    "id": "bcaaa94e-e743-49f8-abb6-7636f63ac01a",
+    "category": "CTF",
+    "project": "HTB - Test Machine",
+    "notes": "Session 5 test",
+    "duration": 25,
+    "focusRating": 1,
+    "completedAt": "2026-02-17T06:38:50.516Z",
+    "type": "work"
+  },
+  {
+    "id": "2de94122-d11b-4dd7-b789-c1f60c328368",
+    "category": "Recon",
+    "project": "Bug Bounty - target.com",
+    "notes": "Subdomain enum",
+    "duration": 25,
+    "focusRating": 4,
+    "completedAt": "2026-02-17T06:38:50.522Z",
+    "type": "work"
+  },
+  {
+    "id": "3a061e4f-efa6-46a7-9a84-451e311f0790",
+    "category": "Exploitation",
+    "project": "HTB - Test Machine",
+    "notes": "SQL injection on login",
+    "duration": 25,
+    "focusRating": 5,
+    "completedAt": "2026-02-17T06:38:50.528Z",
+    "type": "work"
+  },
+  {
+    "id": "339d8819-7ed6-48d8-92ec-9977bc4766c4",
+    "category": "Study/Lab",
+    "project": "OSCP Prep",
+    "notes": "Buffer overflow practice",
+    "duration": 25,
+    "focusRating": 3,
+    "completedAt": "2026-02-17T06:38:50.534Z",
+    "type": "work"
+  },
+  {
+    "id": "b9d36d5b-41ef-4000-94b3-e965dfee3c94",
+    "category": "Recon",
+    "project": "",
+    "notes": "",
+    "duration": 1,
+    "focusRating": 3,
+    "completedAt": "2026-02-17T06:43:21.234Z",
+    "type": "work"
+  }
+]
